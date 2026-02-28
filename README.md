@@ -103,7 +103,7 @@ copilot --version  # verify it works
 ### 1. Clone & configure
 
 ```bash
-git clone <your-repo>
+git clone https://github.com/ivproduced/ThreatCanvas.git
 cd ThreatCanvas
 cp .env.example .env
 ```
