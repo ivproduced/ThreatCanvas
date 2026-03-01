@@ -32,3 +32,6 @@ npm-debug.log*
 
 # Copilot session state
 .copilot/
+
+# Internal App Docs
+.internal/
