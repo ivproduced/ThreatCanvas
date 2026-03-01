@@ -31,36 +31,52 @@ export default function InputPanel({ onAnalyze, loading, error }) {
   }
 
   return (
-    <div className="w-full max-w-2xl animate-fade-in">
-      <div className="text-center mb-8">
-        <div className="text-5xl mb-4">🎯</div>
-        <h2 className="text-3xl font-bold text-white mb-2">Describe Your System</h2>
-        <p className="text-slate-400 text-sm max-w-md mx-auto">
-          Write your architecture in plain English. ThreatCanvas will generate a full
-          STRIDE threat model with interactive visualization.
+    <div className="w-full max-w-3xl animate-fade-in mx-auto relative mt-12 p-8 bg-deco-charcoal border-2 border-deco-gold shadow-deco-lg before:content-[''] before:absolute before:-inset-2 before:border before:border-deco-gold before:z-[-1]">
+      {/* Deco Corner Accents */}
+      <div className="absolute top-0 left-0 w-8 h-8 border-t-4 border-l-4 border-deco-gold -translate-x-3 -translate-y-3"></div>
+      <div className="absolute top-0 right-0 w-8 h-8 border-t-4 border-r-4 border-deco-gold translate-x-3 -translate-y-3"></div>
+      <div className="absolute bottom-0 left-0 w-8 h-8 border-b-4 border-l-4 border-deco-gold -translate-x-3 translate-y-3"></div>
+      <div className="absolute bottom-0 right-0 w-8 h-8 border-b-4 border-r-4 border-deco-gold translate-x-3 translate-y-3"></div>
+
+      <div className="text-center mb-10 relative">
+        <div className="flex justify-center mb-6">
+          {/* Decorative Art Deco SVG icon */}
+          <svg width="60" height="60" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 0L55 45L100 50L55 55L50 100L45 55L0 50L45 45L50 0Z" fill="#D4AF37"/>
+            <rect x="25" y="25" width="50" height="50" stroke="#D4AF37" strokeWidth="2" transform="rotate(45 50 50)"/>
+            <rect x="35" y="35" width="30" height="30" stroke="#D4AF37" strokeWidth="2"/>
+            <circle cx="50" cy="50" r="8" fill="#0B0C10" stroke="#D4AF37" strokeWidth="2"/>
+          </svg>
+        </div>
+        <h2 className="text-4xl font-serif text-deco-gold mb-3 tracking-widest uppercase">ThreatCanvas</h2>
+        <div className="h-px w-32 bg-deco-gold mx-auto mb-4 relative">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-2 h-2 bg-deco-obsidian border border-deco-gold rotate-45"></div>
+        </div>
+        <p className="text-deco-gold-light text-sm max-w-lg mx-auto tracking-wide font-light">
+          Formalize your architecture in plain text. ThreatCanvas will manifest a structured STRIDE threat model.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
+      <form onSubmit={handleSubmit} className="space-y-6 relative z-10">
+        <div className="relative">
           <textarea
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="Describe your system architecture...&#10;&#10;Example: A React frontend talks to a Node.js API server, which connects to a PostgreSQL database. Users authenticate via JWT tokens. The API also integrates with a third-party payment service..."
+            placeholder="Describe your system architecture...&#10;&#10;Example: A React frontend talks to a Node.js API server, which connects to a PostgreSQL database. Users authenticate via JWT tokens..."
             rows={7}
-            className="w-full px-4 py-3 rounded-xl bg-canvas-surface border border-canvas-border text-white placeholder-slate-600 text-sm leading-relaxed focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/25 resize-none transition-all"
+            className="w-full px-6 py-5 bg-[#0B0C10] border border-deco-gold text-[#F3E5AB] placeholder-[#F3E5AB]/40 text-sm leading-relaxed focus:outline-none focus:ring-1 focus:ring-deco-gold resize-none transition-all shadow-deco-sm"
           />
         </div>
 
         {/* Example buttons */}
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-[11px] text-slate-500 uppercase tracking-wider">Try:</span>
+        <div className="flex items-center gap-3 flex-wrap border-b border-deco-gold/20 pb-4">
+          <span className="text-[10px] text-deco-gold uppercase tracking-[0.2em] font-bold">Presets:</span>
           {EXAMPLES.map((ex) => (
             <button
               key={ex.label}
               type="button"
               onClick={() => loadExample(ex)}
-              className="text-xs px-3 py-1 rounded-full bg-slate-800/50 text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 border border-slate-700/50 hover:border-blue-500/30 transition-all"
+              className="text-[11px] uppercase tracking-widest px-4 py-1.5 bg-transparent text-deco-gold-light hover:text-deco-obsidian hover:bg-deco-gold border border-deco-gold/40 hover:border-deco-gold transition-all"
             >
               {ex.label}
             </button>
@@ -72,42 +88,48 @@ export default function InputPanel({ onAnalyze, loading, error }) {
           <button
             type="button"
             onClick={() => setShowContext(!showContext)}
-            className="text-xs text-slate-500 hover:text-slate-300 transition-colors"
+            className="text-[11px] uppercase tracking-widest font-bold text-deco-gold hover:text-deco-gold-light transition-colors flex items-center gap-2"
           >
-            {showContext ? '▾' : '▸'} Additional context (compliance, industry, etc.)
+            <span className="inline-block w-4 h-4 border border-deco-gold flex items-center justify-center text-[10px]">
+              {showContext ? '−' : '+'}
+            </span>
+            Additional Context (Compliance, etc)
           </button>
           {showContext && (
-            <textarea
-              value={context}
-              onChange={(e) => setContext(e.target.value)}
-              placeholder="e.g., HIPAA compliance required, financial services industry, SOC2 Type II..."
-              rows={2}
-              className="w-full mt-2 px-4 py-2 rounded-lg bg-canvas-surface border border-canvas-border text-white placeholder-slate-600 text-xs focus:outline-none focus:border-blue-500/50 resize-none transition-all"
-            />
+            <div className="mt-3 relative">
+              <textarea
+                value={context}
+                onChange={(e) => setContext(e.target.value)}
+                placeholder="e.g., HIPAA compliance required, financial services industry, SOC2 Type II..."
+                rows={2}
+                className="w-full px-5 py-3 bg-[#0B0C10] border border-deco-gold/50 text-[#F3E5AB] placeholder-[#F3E5AB]/30 text-sm focus:outline-none focus:border-deco-gold resize-none transition-all"
+              />
+            </div>
           )}
         </div>
 
         {error && (
-          <div className="px-4 py-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm">
-            {error}
+          <div className="px-5 py-4 bg-deco-ruby/20 border border-deco-ruby text-red-300 text-sm uppercase tracking-wide flex items-center gap-3">
+             <div className="w-2 h-2 bg-deco-ruby rotate-45"></div>
+             {error}
           </div>
         )}
 
         <button
           type="submit"
           disabled={loading || !description.trim()}
-          className="w-full py-3 rounded-xl font-semibold text-sm transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/20 hover:shadow-blue-500/30"
+          className="w-full py-4 mt-4 font-serif text-lg tracking-[0.2em] uppercase transition-all disabled:opacity-40 disabled:cursor-not-allowed bg-deco-gold hover:bg-deco-gold-light text-deco-obsidian shadow-deco active:translate-x-[2px] active:translate-y-[2px] active:shadow-none border border-deco-gold border-t-2"
         >
           {loading ? (
-            <span className="flex items-center justify-center gap-2">
-              <svg className="animate-spin h-4 w-4" viewBox="0 0 24 24">
+            <span className="flex items-center justify-center gap-3">
+              <svg className="animate-spin h-5 w-5 text-deco-obsidian" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
               </svg>
-              Analyzing with Copilot SDK...
+              Commencing Analysis...
             </span>
           ) : (
-            '🔍 Generate Threat Model'
+            'Generate Threat Model'
           )}
         </button>
       </form>

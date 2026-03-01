@@ -61,22 +61,16 @@ export default function App() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-[#0a0e1a] overflow-hidden">
+    <div className="h-screen flex flex-col bg-deco-obsidian overflow-hidden font-sans">
       <Header onReset={threatModel ? resetAnalysis : null} />
 
       {!threatModel ? (
-        <div className="flex-1 flex items-center justify-center p-8">
+        <div className="flex-1 flex items-center justify-center p-8 overflow-y-auto">
           <InputPanel onAnalyze={analyze} loading={loading} error={error} />
         </div>
       ) : (
-        <div className="flex-1 flex flex-col overflow-hidden">
-          <SummaryBar
-            summary={threatModel.summary}
-            attackPaths={threatModel.attack_paths || []}
-            onPathSelect={handlePathSelect}
-            selectedPath={selectedPath}
-          />
-          <div className="flex-1 flex overflow-hidden">
+        <div className="flex-1 flex flex-col overflow-hidden relative">
+          <div className="flex-1 flex overflow-hidden relative">
             <ThreatGraph
               threatModel={threatModel}
               onNodeSelect={handleNodeSelect}
@@ -84,15 +78,24 @@ export default function App() {
               selectedPath={selectedPath}
               onModelUpdate={handleModelUpdate}
             />
-            {(selectedNode || selectedPath) && (
-              <FindingsPanel
-                selectedNode={selectedNode}
-                selectedPath={selectedPath}
-                allComponents={threatModel.components}
-                onClose={() => { setSelectedNode(null); setSelectedPath(null) }}
-              />
-            )}
+            {/* The FindingsPanel slides in over the right edge */}
+            <div className={`absolute top-0 bottom-0 right-0 h-full z-50 flex transition-transform duration-300 ${selectedNode || selectedPath ? 'translate-x-0' : 'translate-x-full'}`}>
+              {(selectedNode || selectedPath) && (
+                <FindingsPanel
+                  selectedNode={selectedNode}
+                  selectedPath={selectedPath}
+                  allComponents={threatModel.components}
+                  onClose={() => { setSelectedNode(null); setSelectedPath(null) }}
+                />
+              )}
+            </div>
           </div>
+          <SummaryBar
+            summary={threatModel.summary}
+            attackPaths={threatModel.attack_paths || []}
+            onPathSelect={handlePathSelect}
+            selectedPath={selectedPath}
+          />
         </div>
       )}
     </div>

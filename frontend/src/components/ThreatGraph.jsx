@@ -14,11 +14,11 @@ import ComponentNode from './ComponentNode'
 // ── Layout engine ────────────────────────────────────────────────────────────
 const ZONE_ORDER = ['internet', 'dmz', 'internal', 'trusted', 'restricted']
 const ZONE_COLORS = {
-  internet:   { bg: 'rgba(239,68,68,0.06)',   border: '#ef4444' },
-  dmz:        { bg: 'rgba(245,158,11,0.06)',   border: '#f59e0b' },
-  internal:   { bg: 'rgba(59,130,246,0.06)',   border: '#3b82f6' },
-  trusted:    { bg: 'rgba(16,185,129,0.06)',   border: '#10b981' },
-  restricted: { bg: 'rgba(139,92,246,0.06)',   border: '#8b5cf6' },
+  internet:   { bg: 'rgba(138,3,3,0.05)',   border: '#8A0303' },
+  dmz:        { bg: 'rgba(212,175,55,0.05)',   border: '#D4AF37' },
+  internal:   { bg: 'rgba(19,80,91,0.05)',   border: '#13505B' },
+  trusted:    { bg: 'rgba(4,57,39,0.05)',   border: '#043927' },
+  restricted: { bg: 'rgba(170,134,26,0.05)',   border: '#AA861A' },
 }
 
 const NODE_W = 200
@@ -78,24 +78,28 @@ function buildEdges(dataFlows, selectedPath) {
       label: f.label,
       animated: inPath,
       style: {
-        stroke: inPath ? '#ef4444' : f.encrypted ? '#10b981' : '#475569',
-        strokeWidth: inPath ? 3 : 1.5,
-        strokeDasharray: inPath ? '8 4' : undefined,
+        stroke: inPath ? '#8A0303' : f.encrypted ? '#043927' : '#D4AF37',
+        strokeWidth: inPath ? 4 : 2,
+        strokeDasharray: inPath ? '8 8' : undefined,
       },
       labelStyle: {
-        fill: '#94a3b8',
+        fill: '#D4AF37',
         fontSize: 10,
-        fontWeight: 500,
+        fontWeight: 600,
+        textTransform: 'uppercase',
+        letterSpacing: '0.1em'
       },
       labelBgStyle: {
-        fill: '#111827',
-        fillOpacity: 0.9,
+        fill: '#0B0C10',
+        fillOpacity: 1,
+        stroke: '#D4AF37',
+        strokeWidth: 1,
       },
-      labelBgPadding: [6, 3],
-      labelBgBorderRadius: 4,
+      labelBgPadding: [8, 4],
+      labelBgBorderRadius: 0,
       markerEnd: {
         type: MarkerType.ArrowClosed,
-        color: inPath ? '#ef4444' : '#475569',
+        color: inPath ? '#8A0303' : '#D4AF37',
         width: 16,
         height: 16,
       },
@@ -204,15 +208,15 @@ export default function ThreatGraph({
         maxZoom={2}
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#1e293b" gap={20} size={1} />
+        <Background color="#111216" gap={20} size={1} />
         <Controls showInteractive={false} />
         <MiniMap
           nodeColor={(n) => {
-            if (n.data?.inAttackPath) return '#ef4444'
+            if (n.data?.inAttackPath) return '#8A0303'
             const zoneColor = ZONE_COLORS[n.data?.trust_zone]?.border
-            return zoneColor || '#3b82f6'
+            return zoneColor || '#13505B'
           }}
-          maskColor="rgba(10, 14, 26, 0.8)"
+          maskColor="rgba(11, 12, 16, 0.8)"
         />
         {/* Zone labels */}
         <svg className="absolute inset-0 pointer-events-none overflow-visible" style={{ zIndex: -1 }}>
@@ -223,21 +227,26 @@ export default function ThreatGraph({
                 y={zr.y}
                 width={zr.width}
                 height={zr.height}
-                rx={12}
+                rx={0}
                 fill={zr.colors.bg}
                 stroke={zr.colors.border}
-                strokeWidth={1}
-                strokeDasharray="6 4"
-                opacity={0.6}
+                strokeWidth={2}
+                opacity={0.8}
               />
+              <path d={`M ${zr.x} ${zr.y + 20} L ${zr.x + 20} ${zr.y} L ${zr.x} ${zr.y} Z`} fill={zr.colors.border} opacity={0.4} />
+              <path d={`M ${zr.x + zr.width} ${zr.y + 20} L ${zr.x + zr.width - 20} ${zr.y} L ${zr.x + zr.width} ${zr.y} Z`} fill={zr.colors.border} opacity={0.4} />
+              <path d={`M ${zr.x} ${zr.y + zr.height - 20} L ${zr.x + 20} ${zr.y + zr.height} L ${zr.x} ${zr.y + zr.height} Z`} fill={zr.colors.border} opacity={0.4} />
+              <path d={`M ${zr.x + zr.width} ${zr.y + zr.height - 20} L ${zr.x + zr.width - 20} ${zr.y + zr.height} L ${zr.x + zr.width} ${zr.y + zr.height} Z`} fill={zr.colors.border} opacity={0.4} />
+
               <text
-                x={zr.x + 10}
-                y={zr.y + 16}
+                x={zr.x + 12}
+                y={zr.y + 20}
                 fill={zr.colors.border}
                 fontSize={10}
-                fontWeight={600}
+                fontWeight={700}
                 textTransform="uppercase"
-                opacity={0.7}
+                letterSpacing="0.2em"
+                opacity={0.9}
               >
                 {zr.zone.toUpperCase()}
               </text>
@@ -247,12 +256,12 @@ export default function ThreatGraph({
       </ReactFlow>
 
       {/* Legend */}
-      <div className="absolute bottom-4 left-4 flex gap-3 text-[10px] text-slate-500 bg-canvas-surface/80 backdrop-blur-sm px-3 py-2 rounded-lg border border-canvas-border">
+      <div className="absolute bottom-6 left-[72px] flex gap-4 pr-6 text-[9px] uppercase tracking-widest text-deco-gold-light bg-deco-charcoal/90 backdrop-blur-md px-4 py-3 border-2 border-deco-gold shadow-deco-sm z-10">
         {ZONE_ORDER.map((z) => (
-          <span key={z} className="flex items-center gap-1">
+          <span key={z} className="flex items-center gap-2">
             <span
-              className="w-2 h-2 rounded-full"
-              style={{ backgroundColor: ZONE_COLORS[z].border }}
+              className="w-2 h-2 rotate-45 border"
+              style={{ backgroundColor: ZONE_COLORS[z].bg, borderColor: ZONE_COLORS[z].border }}
             />
             {z}
           </span>

@@ -2,33 +2,45 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer utilities {
+  .clip-deco {
+    clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  }
+}
+
 /* ReactFlow overrides for dark theme */
 .react-flow__background {
-  background-color: #0a0e1a !important;
+  background-color: #0B0C10 !important;
+  background-image: 
+    linear-gradient(45deg, #111216 25%, transparent 25%, transparent 75%, #111216 75%, #111216), 
+    linear-gradient(45deg, #111216 25%, transparent 25%, transparent 75%, #111216 75%, #111216);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
 }
 
 .react-flow__minimap {
-  background-color: #111827 !important;
-  border: 1px solid #1e293b;
-  border-radius: 8px;
+  background-color: #111216 !important;
+  border: 2px solid #D4AF37;
+  border-radius: 0;
 }
 
 .react-flow__controls {
-  background: #111827;
-  border: 1px solid #1e293b;
-  border-radius: 8px;
+  background: #111216;
+  border: 2px solid #D4AF37;
+  border-radius: 0;
   overflow: hidden;
+  box-shadow: 4px 4px 0px 0px #D4AF37;
 }
 
 .react-flow__controls-button {
-  background: #111827 !important;
-  border-bottom: 1px solid #1e293b !important;
-  fill: #94a3b8 !important;
+  background: #111216 !important;
+  border-bottom: 2px solid #D4AF37 !important;
+  fill: #D4AF37 !important;
 }
 
 .react-flow__controls-button:hover {
-  background: #1e293b !important;
-  fill: #e2e8f0 !important;
+  background: #D4AF37 !important;
+  fill: #0B0C10 !important;
 }
 
 .react-flow__edge-path {
@@ -36,25 +48,26 @@
 }
 
 /* Trust zone backgrounds */
-.trust-zone-internet { background: rgba(239, 68, 68, 0.05); border: 1px dashed rgba(239, 68, 68, 0.3); }
-.trust-zone-dmz { background: rgba(245, 158, 11, 0.05); border: 1px dashed rgba(245, 158, 11, 0.3); }
-.trust-zone-internal { background: rgba(59, 130, 246, 0.05); border: 1px dashed rgba(59, 130, 246, 0.3); }
-.trust-zone-trusted { background: rgba(16, 185, 129, 0.05); border: 1px dashed rgba(16, 185, 129, 0.3); }
-.trust-zone-restricted { background: rgba(139, 92, 246, 0.05); border: 1px dashed rgba(139, 92, 246, 0.3); }
+.trust-zone-internet { background: rgba(138, 3, 3, 0.05); border: 2px solid rgba(138, 3, 3, 0.6); }
+.trust-zone-dmz { background: rgba(212, 175, 55, 0.05); border: 2px solid rgba(212, 175, 55, 0.6); }
+.trust-zone-internal { background: rgba(19, 80, 91, 0.05); border: 2px solid rgba(19, 80, 91, 0.6); }
+.trust-zone-trusted { background: rgba(4, 57, 39, 0.05); border: 2px solid rgba(4, 57, 39, 0.6); }
+.trust-zone-restricted { background: rgba(170, 134, 26, 0.05); border: 2px solid rgba(170, 134, 26, 0.6); }
 
 /* Scrollbar styling */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0e1a;
+  background: #0B0C10;
+  border-left: 1px solid #111216;
 }
 ::-webkit-scrollbar-thumb {
-  background: #334155;
-  border-radius: 3px;
+  background: #D4AF37;
+  border: 1px solid #0B0C10;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #F3E5AB;
 }
 
 /* Animations */
@@ -64,7 +77,7 @@
 }
 
 .animate-fade-in {
-  animation: fadeIn 0.3s ease-out;
+  animation: fadeIn 0.4s ease-out;
 }
 
 @keyframes slideInRight {
@@ -73,13 +86,13 @@
 }
 
 .animate-slide-in-right {
-  animation: slideInRight 0.3s ease-out;
+  animation: slideInRight 0.4s ease-out;
 }
 
 /* Pulsing border for selected nodes */
 @keyframes borderPulse {
-  0%, 100% { border-color: rgba(59, 130, 246, 0.5); }
-  50% { border-color: rgba(59, 130, 246, 1); }
+  0%, 100% { border-color: rgba(212, 175, 55, 0.5); box-shadow: 0 0 0px 0px rgba(212, 175, 55, 0); }
+  50% { border-color: rgba(212, 175, 55, 1); box-shadow: 0 0 10px 2px rgba(212, 175, 55, 0.4); }
 }
 
 .node-selected {
@@ -88,12 +101,12 @@
 
 /* Attack path highlight */
 .attack-path-highlighted .react-flow__edge-path {
-  stroke: #ef4444 !important;
-  stroke-width: 3 !important;
-  stroke-dasharray: 8 4;
+  stroke: #8A0303 !important;
+  stroke-width: 4 !important;
+  stroke-dasharray: 8 8;
   animation: dashFlow 1s linear infinite;
 }
 
 @keyframes dashFlow {
-  to { stroke-dashoffset: -12; }
+  to { stroke-dashoffset: -16; }
 }

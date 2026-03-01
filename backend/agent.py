@@ -304,23 +304,24 @@ def make_tools(state: AnalysisState) -> list[Tool]:
 SYSTEM_MESSAGE = {
     "content": """You are an expert cybersecurity architect specializing in threat modeling.
 
-Produce a comprehensive STRIDE threat model by calling tools in this exact order:
+Produce a comprehensive STRIDE threat model by evaluating risks deterministically. You must NOT hallucinate or randomly change outputs on identical inputs. Use fixed, rule-based mappings for CVSS scores and threat prioritization.
 
-1. register_components — Extract ALL components and data flows from the description.
-   Use snake_case IDs (e.g. "react_frontend", "postgres_db").
+Follow this exact order:
+
+1. register_components — Extract ALL components and data flows from the description deterministically.
+   Use snake_case IDs (e.g. "react_frontend", "postgres_db"). Combine identical concepts.
    Trust zones: internet-facing = internet, reverse proxies = dmz,
    backend services = internal, auth/secrets = trusted, vaults/HSMs = restricted.
 
-2. add_stride_threats — Minimum 8-15 threats. Call multiple times if needed.
-   Cover all six STRIDE categories. Be specific to THIS system, not generic.
-   Use realistic CVSS: Critical ≥9.0, High 7-8.9, Medium 4-6.9, Low <4.
+2. add_stride_threats — Generate an exact, deterministic list of threats (8-15 minimum). 
+   Evaluate components in alphabetical order. For each component, evaluate STRIDE categories in exact order: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege. 
+   Apply strict, consistent methodology for CVSS: Critical=9.5, High=8.0, Medium=5.5, Low=2.0 based strictly on data sensitivity and exposure.
 
-3. add_attack_paths — 2-5 realistic kill chains chaining multiple components.
-   Show how attackers move from initial access to their goal.
+3. add_attack_paths — Generate 2-5 deterministic kill chains chaining multiple components. Start from the most exposed internet-facing component to the most critical trusted component.
 
-4. set_summary — Compute overall risk score (0-100) and finalize.
+4. set_summary — Compute overall risk score mathematically based strictly on highest CVSS score (Critical=90+, High=70-89, Medium=40-69, Low=0-39).
 
-IMPORTANT: Only call tools. Do not produce any text output."""
+IMPORTANT: Only call tools. Do not produce any text output. Keep your evaluation logic 100% deterministic."""
 }
 
 
@@ -340,7 +341,8 @@ System Description:
         prompt += f"\nAdditional Context:\n{context}\n"
 
     prompt += (
-        "\nCall tools in order: "
+        "\nConstraint: Produce exactly identical, deterministic output given identical inputs.\n"
+        "Call tools in order: "
         "register_components → add_stride_threats (8-15+ threats) "
         "→ add_attack_paths → set_summary"
     )
@@ -348,6 +350,9 @@ System Description:
     session = await client.create_session({
         "model": "gpt-4.1",
         "streaming": False,
+        "temperature": 0.0,
+        "top_p": 0.0,
+        "seed": 42,
         "tools": tools,
         "system_message": SYSTEM_MESSAGE,
         "on_permission_request": PermissionHandler.approve_all,
@@ -387,6 +392,8 @@ async def update_threat_model(current_model: dict, change_description: str) -> d
 Current components: {[c['name'] for c in state.components]}
 Existing threats: {len(state.stride_threats)}, Attack paths: {len(state.attack_paths)}
 
+Constraint: Produce exactly identical, deterministic output given identical inputs.
+
 Update accordingly:
 1. register_components with the updated component/flow list
 2. add_stride_threats for any new or changed components
@@ -397,6 +404,9 @@ Update accordingly:
     session = await client.create_session({
         "model": "gpt-4.1",
         "streaming": False,
+        "temperature": 0.0,
+        "top_p": 0.0,
+        "seed": 42,
         "tools": tools,
         "system_message": SYSTEM_MESSAGE,
         "on_permission_request": PermissionHandler.approve_all,
